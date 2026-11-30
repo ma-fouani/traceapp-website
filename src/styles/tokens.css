@@ -1,0 +1,62 @@
+/* ==========================================================================
+   TraceApp design tokens — inspired by traced.life
+   Warm olive-charcoal · espresso · taupe · stone · botanical sage · amber
+   ========================================================================== */
+
+:root {
+  /* Dark / olive-charcoal family */
+  --color-dark-primary: #413f32;
+  --color-dark-primary-80: #6d6c64;
+  --color-dark-primary-70: #7a7970;
+  --color-dark-primary-50: #a09f98;
+  --color-dark-secondary: #201f1a;
+  --color-bg-taupe: #615e50;
+
+  /* Light / stone family */
+  --color-light: #f5f5f5;
+  --color-light-70: #f8f8f8;
+  --color-white: #ffffff;
+
+  /* Botanical sage */
+  --color-sage: #c7d2ac;
+  --color-sage-70: #d8e0c5;
+  --color-sage-50: #e3e9d5;
+  --color-sage-30: #eef1e6;
+
+  /* Telemetry amber + neutrals */
+  --color-amber: #ebab66;
+  --color-amber-soft: #f9e6d1;
+  --color-stone: #e1dcd7;
+
+  /* Typography */
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Radii */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.75rem;
+  --radius-xl: 2.5rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 380ms;
+  --dur-slow: 720ms;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 30px -12px rgba(32, 31, 26, 0.18);
+  --shadow-float: 0 24px 60px -24px rgba(32, 31, 26, 0.35);
+  --shadow-inset-hair: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  /* Layout */
+  --site-max: 105rem;
+  --site-gutter: 1.25rem;
+  --header-h: 4.5rem;
+
+  /* Grain texture (fractal noise SVG data-URI) */
+  --grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
