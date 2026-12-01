@@ -4,13 +4,10 @@ import './styles/main.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
-import Lenis from 'lenis';
 import {
   ArrowDown,
-  ArrowDownRight,
   ArrowRight,
   ArrowUp,
-  ArrowUpRight,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -20,8 +17,6 @@ import {
   Menu,
   MoveHorizontal,
   PenLine,
-  Play,
-  Printer,
   Repeat,
   RotateCcw,
   Scale,
@@ -34,14 +29,17 @@ import { renderHeader, initHeader } from './components/header.js';
 import { renderHero, initHero } from './sections/hero.js';
 import { renderDifference, initDifference } from './sections/difference.js';
 import { renderHowItWorks, initHowItWorks } from './sections/howItWorks.js';
-import { renderProductTour, initProductTour } from './sections/productTour.js';
 import { renderBeforeAfter, initBeforeAfter } from './sections/beforeAfter.js';
-import { renderScaleDemo, initScaleDemo } from './sections/scaleDemo.js';
+import { renderWarehouseTwin, initWarehouseTwin } from './sections/warehouseTwin.js';
 import { renderHalalAuthority, initHalalAuthority } from './sections/halalAuthority.js';
 import { renderFooter, initFooter } from './sections/footer.js';
 import { initPresenterMode } from './core/presenterMode.js';
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+window.gsap = gsap;
+window.ScrollTrigger = ScrollTrigger;
 
 const app = document.getElementById('app');
 if (app) {
@@ -51,50 +49,49 @@ if (app) {
     renderHero(),
     renderDifference(),
     renderHowItWorks(),
-    renderProductTour(),
     renderBeforeAfter(),
-    renderScaleDemo(),
+    renderWarehouseTwin(),
     renderHalalAuthority(),
     renderFooter(),
     '</main>',
   ].join('');
 }
 
-// Smooth Lenis scrolling synchronized directly with GSAP ScrollTrigger
-const lenis = new Lenis({
-  duration: 1.25,
-  smoothWheel: true,
-  wheelMultiplier: 0.95,
-});
-window.lenis = lenis;
-window.__lenis = lenis;
-
-lenis.on('scroll', ScrollTrigger.update);
-gsap.ticker.add((time) => {
-  lenis.raf(time * 1000);
-});
-gsap.ticker.lagSmoothing(0);
-
-// Initialize sections and CEO Presentation Mode
+// Initialize sections and Guided Navigation Mode
 initHeader();
 initHero(gsap, ScrollTrigger);
 initDifference(gsap, ScrollTrigger);
 initHowItWorks(gsap, ScrollTrigger);
-initProductTour(gsap, ScrollTrigger);
 initBeforeAfter(gsap, ScrollTrigger);
-initScaleDemo(gsap, ScrollTrigger);
+initWarehouseTwin(gsap, ScrollTrigger);
 initHalalAuthority(gsap, ScrollTrigger);
 initFooter(gsap, ScrollTrigger);
-initPresenterMode(lenis, gsap);
+initPresenterMode(gsap, ScrollTrigger);
+
+// Unified smooth scroll for any hash links not already handled by [data-nav-jump]
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  if (link.hasAttribute('data-nav-jump')) return;
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    gsap.to(window, {
+      duration: 0.9,
+      ease: 'power2.inOut',
+      scrollTo: target,
+      autoKill: true,
+    });
+  });
+});
 
 // Hydrate Lucide icons across all rendered sections & presenter HUD
 createIcons({
   icons: {
     ArrowDown,
-    ArrowDownRight,
     ArrowRight,
     ArrowUp,
-    ArrowUpRight,
     Check,
     ChevronDown,
     ChevronLeft,
@@ -104,8 +101,6 @@ createIcons({
     Menu,
     MoveHorizontal,
     PenLine,
-    Play,
-    Printer,
     Repeat,
     RotateCcw,
     Scale,

@@ -1,25 +1,45 @@
 import { MEDIA } from '../data/media.js';
 
 const MANIFESTO_TEXT =
-  'From the abattoir dock to the final retail carton — every cut, every spice blend, every degree Celsius, and every Halal certificate stays unbroken in one living timeline.';
+  'From abattoir intake and chilled storage to split production runs, sibling cuts, and final dispatch — every recipe, yield, and Halal record moves as one unbroken timeline.';
 
-const TRUST_SIGNALS = [
-  { label: 'Halal Audits', value: 'HMA · ISNA · HQC Ready' },
-  { label: 'Floor Labeling', value: '< 200ms Scale-to-ZPL' },
-  { label: 'Cold-Chain Gate', value: '≤ 4.0°C Probe Enforcement' },
-  { label: 'Recall Speed', value: '1-Click Backward & Forward' },
-];
+function renderIntroLine(text) {
+  return text
+    .split(' ')
+    .map(
+      (word) =>
+        `<span class="hero-intro-word inline-block will-change-[opacity,filter,transform]">${word}</span>`,
+    )
+    .join(' ');
+}
 
-function renderManifestoWords() {
+function renderManifestoChars() {
   return MANIFESTO_TEXT.split(' ')
-    .map((word) => `<span class="hero-word inline-block opacity-20 transition-none">${word}&nbsp;</span>`)
+    .map((word) => {
+      const chars = Array.from(word)
+        .map(
+          (ch) =>
+            `<span class="hero-char inline-block will-change-[opacity,filter]">${ch}</span>`,
+        )
+        .join('');
+      return `<span class="inline-block whitespace-nowrap">${chars}</span>`;
+    })
+    .join(' ');
+}
+
+function renderDashedPillBar(count) {
+  return Array.from({ length: count })
+    .map(
+      (_, i) =>
+        `<span class="block h-[3px] rounded-full bg-white/${i % 3 === 0 ? '55' : '28'}" style="width:${i % 2 === 0 ? 18 : 10}px"></span>`,
+    )
     .join('');
 }
 
 export function renderHero() {
   const mediaLayer = MEDIA.heroVideo
     ? `<video
-        class="hero-bg-media frost-abs inset-0 h-full w-full object-cover"
+        class="h-full w-full object-cover object-center"
         autoplay
         muted
         loop
@@ -30,8 +50,8 @@ export function renderHero() {
       </video>`
     : `<img
         src="${MEDIA.heroPoster}"
-        alt="Clean, sunlit Halal meat and poultry processing floor with stainless steel worktables"
-        class="hero-bg-media frost-abs inset-0 h-full w-full object-cover object-center will-change-transform"
+        alt="Modern stainless-steel Halal meat and poultry processing facility"
+        class="h-full w-full object-cover object-center"
         decoding="async"
       />`;
 
@@ -39,138 +59,101 @@ export function renderHero() {
   <section
     id="overview"
     data-chapter="1"
-    data-chapter-title="Hero & Manifesto"
-    class="relative overflow-hidden bg-[#201f1a] text-white"
+    data-chapter-title="Overview & Thesis"
+    class="relative overflow-hidden bg-[#0f1b2d] text-white"
   >
-    <div id="hero-pin-stage" class="relative flex min-h-screen w-full flex-col justify-between overflow-hidden">
-      <!-- Ambient Backdrop (Pixabay/Generated Editorial Image or Video with Ken Burns drift) -->
-      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#615e50]">
+    <div id="hero-pin-stage" class="relative flex min-h-screen w-full flex-col justify-center overflow-hidden">
+      <!-- Crisp static full-bleed backdrop (zero Ken Burns under frosted blur) -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#182942]">
         ${mediaLayer}
-        <div class="absolute inset-0 bg-gradient-to-t from-[#201f1a]/75 via-[#201f1a]/20 to-[#201f1a]/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0f1b2d]/55 via-[#0f1b2d]/12 to-[#0f1b2d]/28"></div>
       </div>
 
-      <!-- 50/50 Dark Grainy Frosted Curtain (expands to 100% on scroll) -->
+      <!-- 50/50 Dark Blue Grainy Frosted Curtain (expands smoothly across viewport on scroll) -->
       <div
-        id="hero-frost-curtain"
-        class="glass-frost-dark noise-strong pointer-events-none absolute inset-y-0 left-0 z-10 w-full md:w-1/2"
-        style="border-radius: 0; border-top: 0; border-bottom: 0; border-left: 0; border-right: 1px solid rgba(255,255,255,0.18);"
+        id="hph-blur"
         aria-hidden="true"
-      ></div>
-
-      <!-- Horizontal Halal Chain-of-Custody Timeline (spans across the 50/50 split) -->
-      <div
-        id="hero-timeline"
-        class="pointer-events-none absolute inset-x-0 top-[54%] z-20 hidden -translate-y-1/2 items-center md:flex"
-        aria-hidden="true"
+        class="pointer-events-none absolute inset-y-0 left-0 z-10 w-full md:w-1/2"
+        style="--blur-edge: 100%; -webkit-mask-image: linear-gradient(to right, #000 0%, #000 var(--blur-edge), transparent 100%); mask-image: linear-gradient(to right, #000 0%, #000 var(--blur-edge), transparent 100%);"
       >
-        <div class="h-px flex-1 bg-gradient-to-r from-white/15 via-white/45 to-white/60"></div>
-        <div class="glass-frost-dark mx-4 inline-flex items-center gap-3 rounded-full px-4 py-2 text-white shadow-2xl">
-          <span class="amber-dot relative z-[2]"></span>
-          <span class="relative z-[2] font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-white/95">
-            SLAUGHTER DATE · 2.1°C DOCK PROBE · HMA VERIFIED · GS1-128 PRINTED
-          </span>
-        </div>
-        <div class="h-px w-[12vw] bg-gradient-to-r from-white/60 to-white/15"></div>
+        <div
+          id="hph-blur-fill"
+          class="noise noise-strong h-full w-full bg-[#0b1627]/40 backdrop-blur-[40px]"
+        ></div>
       </div>
 
-      <!-- Initial Hero Foreground Layer -->
-      <div id="hero-intro-layer" class="relative z-30 flex min-h-screen flex-col justify-between pb-8 pt-24 md:pt-28">
-        <div class="site-grid items-start">
-          <div class="col-span-4 md:col-span-6 lg:pr-12">
-            <span class="mono-pill mono-pill--glass">
-              <span class="amber-dot" style="width:6px;height:6px"></span>
-              Halal Meat &amp; Poultry Traceability
-            </span>
+      <!-- Hero Intro Foreground -->
+      <div id="hero-intro-layer" class="relative z-30 flex min-h-screen items-center py-24">
+        <div class="site-grid items-center">
+          <div class="col-span-4 md:col-span-6 lg:pr-10">
+            <!-- Horizontal dashed pill-bar + dark frosted telemetry pill above H1 -->
+            <div id="hero-intro-meta" class="mb-7 flex items-center gap-3">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                ${renderDashedPillBar(4)}
+              </div>
+              <div class="glass-frost-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1.5">
+                <span class="amber-dot" style="width:6px;height:6px"></span>
+                <span class="font-mono-tech text-[10.5px] uppercase tracking-[0.11em] text-white/95">
+                  Halal Processing · Live Traceability
+                </span>
+              </div>
+              <div class="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
+                ${renderDashedPillBar(5)}
+              </div>
+            </div>
 
-            <h1 class="h1-editorial mt-7 max-w-[13ch] text-white">
-              Every kilogram. Verified Halal. Traced in seconds.
+            <!-- Concise 2-line wide Newsreader H1 -->
+            <h1
+              class="font-serif-display font-light text-white"
+              style="font-size: clamp(2.5rem, 4.6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.015em;"
+            >
+              <span class="block">${renderIntroLine('Clarity on the floor.')}</span>
+              <span class="block">${renderIntroLine('Proof in every carton.')}</span>
             </h1>
 
-            <p class="mt-6 max-w-[44ch] text-[16px] leading-relaxed text-white/80 md:text-[17px]">
-              Built for Muslim abattoirs, cutting plants, and further processors. Enforce cold-chain gatekeeping, automate scale-to-thermal labels in under 200ms, and answer any audit or recall in one click.
-            </p>
-
-            <div class="mt-8 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                data-presenter-start
-                class="btn-pill shadow-xl"
-              >
-                <span class="amber-dot" style="width:7px;height:7px"></span>
-                <span>Start CEO Presentation</span>
-                <i data-lucide="play" class="h-3.5 w-3.5 fill-current"></i>
-              </button>
-
+            <!-- Single calm primary CTA pill -->
+            <div id="hero-intro-ctas" class="mt-9 flex flex-wrap items-center">
               <a
-                href="#scale-demo"
-                data-nav-jump="#scale-demo"
-                class="btn-pill btn-pill--ghost border-white/35 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 hover:text-white"
+                href="#difference"
+                data-nav-jump="#difference"
+                class="btn-pill bg-white text-[#0f1b2d] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] hover:bg-[#e8f3ff] hover:text-[#0f1b2d]"
               >
-                <span>Live Scale Simulator</span>
-                <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+                <span>Explore the platform</span>
+                <i data-lucide="arrow-down" class="h-4 w-4"></i>
               </a>
             </div>
           </div>
-
-          <!-- Right-half subtle floating live plant summary pill on desktop -->
-          <div class="hidden md:col-span-6 md:flex md:justify-end">
-            <div class="glass-frost-dark rounded-2xl px-4 py-3 text-right">
-              <div class="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#ebab66]">Plant Floor Telemetry</div>
-              <div class="mt-1 font-serif-display text-xl text-white">Lot #22034.01 · 100% Halal Verified</div>
-              <div class="mt-0.5 font-mono-tech text-[10px] text-white/65">REC-01 2.1°C · ZPL :9100 ONLINE</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom 4-Column Trust Strip -->
-        <div class="site-grid mt-12">
-          <div class="col-span-4 grid grid-cols-2 gap-4 border-t border-white/20 pt-5 md:col-span-12 md:grid-cols-4 md:gap-6">
-            ${TRUST_SIGNALS.map(
-              (item) => `
-              <div>
-                <div class="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-white/55">${item.label}</div>
-                <div class="mt-1 text-[13.5px] font-semibold text-white/95 md:text-[14.5px]">${item.value}</div>
-              </div>`,
-            ).join('')}
-          </div>
         </div>
       </div>
 
-      <!-- Scroll-Scrubbed CEO Manifesto Layer (fades in once frost curtain expands to 100%) -->
+      <!-- Scroll-Scrubbed Character-by-Character Manifesto Layer -->
       <div
         id="hero-manifesto-layer"
         class="pointer-events-none absolute inset-0 z-30 flex items-center opacity-0"
         aria-hidden="true"
       >
         <div class="site-grid items-center">
-          <!-- Left vertical scroll progress rail -->
           <div class="hidden md:col-span-2 md:flex md:items-center md:gap-4">
-            <div class="relative h-44 w-px bg-white/20">
+            <div class="relative h-40 w-px bg-white/20">
               <span
                 id="hero-rail-thumb"
-                class="absolute left-[-1px] top-0 block h-full w-[3px] origin-top rounded-full bg-[#ebab66]"
+                class="absolute left-[-1px] top-0 block h-full w-[3px] origin-top rounded-full bg-[#3e97ff]"
                 style="transform: scaleY(0)"
               ></span>
             </div>
-            <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white/60">
+            <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white/55">
               <div>01 · Thesis</div>
-              <div class="mt-2 text-white">Halal Chain</div>
+              <div class="mt-2 text-[#bfdfff]">Halal Chain</div>
             </div>
           </div>
 
           <div class="col-span-4 md:col-span-9">
-            <span class="mono-pill mono-pill--glass mb-6">
-              <span class="amber-dot" style="width:6px;height:6px"></span>
-              Why TraceApp Exists
-            </span>
-            <p class="font-serif-display text-[clamp(1.75rem,3.4vw,3.35rem)] leading-[1.16] tracking-[-0.01em] text-white">
-              ${renderManifestoWords()}
+            <p
+              class="font-serif-display font-light text-white"
+              style="font-size: clamp(1.8rem, 3.45vw, 3.25rem); line-height: 1.15; letter-spacing: -0.012em;"
+            >
+              ${renderManifestoChars()}
             </p>
-            <div class="mt-8 flex items-center gap-4 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-white/60">
-              <span>Scroll to see the difference</span>
-              <span class="h-px w-12 bg-white/35"></span>
-              <span class="text-[#c7d2ac]">PO# = Lot# · Zero Spreadsheets</span>
-            </div>
           </div>
         </div>
       </div>
@@ -181,69 +164,106 @@ export function renderHero() {
 export function initHero(gsap, ScrollTrigger) {
   const section = document.getElementById('overview');
   const stage = document.getElementById('hero-pin-stage');
-  const curtain = document.getElementById('hero-frost-curtain');
-  const intro = document.getElementById('hero-intro-layer');
-  const timeline = document.getElementById('hero-timeline');
-  const manifesto = document.getElementById('hero-manifesto-layer');
+  const blurCurtain = document.getElementById('hph-blur');
+  const blurFill = document.getElementById('hph-blur-fill');
+  const introLayer = document.getElementById('hero-intro-layer');
+  const introMeta = document.getElementById('hero-intro-meta');
+  const introCtas = document.getElementById('hero-intro-ctas');
+  const manifestoLayer = document.getElementById('hero-manifesto-layer');
   const railThumb = document.getElementById('hero-rail-thumb');
-  const bgMedia = section?.querySelector('.hero-bg-media');
-  const words = section ? Array.from(section.querySelectorAll('.hero-word')) : [];
 
   if (!section || !stage || !gsap || !ScrollTrigger) return;
 
+  const introWords = Array.from(section.querySelectorAll('.hero-intro-word'));
+  const chars = Array.from(section.querySelectorAll('.hero-char'));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isDesktop = window.matchMedia('(min-width: 768px)').matches;
-
-  // Ambient Ken Burns motion on the generated Halal plant poster
-  if (!reduced && bgMedia) {
-    gsap.fromTo(
-      bgMedia,
-      { scale: 1.02, xPercent: -1.2 },
-      { scale: 1.1, xPercent: 1.2, duration: 18, repeat: -1, yoyo: true, ease: 'sine.inOut' },
-    );
-  }
 
   if (reduced) {
-    if (manifesto) manifesto.style.display = 'none';
+    if (manifestoLayer) manifestoLayer.style.display = 'none';
     return;
   }
 
-  // Hero -> Manifesto pinned scrub sequence on desktop/tablet
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: section,
-      start: 'top top',
-      end: isDesktop ? '+=1550' : '+=950',
-      pin: stage,
-      scrub: 0.7,
-      anticipatePin: 1,
-    },
-  });
+  // Initial state for character-by-character manifesto scrub
+  gsap.set(chars, { opacity: 0.25, filter: 'blur(2px)' });
 
-  // 1. Expand 50% grainy frost curtain to 100%, fade/blur initial hero copy
-  tl.to(
-    curtain,
-    { width: '100%', duration: 0.35, ease: 'power2.inOut' },
-    0,
-  )
-    .to(
-      [intro, timeline],
-      { opacity: 0, filter: 'blur(8px)', y: -24, duration: 0.28, ease: 'power2.in' },
-      0.04,
-    )
-    .to(
-      manifesto,
-      { opacity: 1, duration: 0.18, ease: 'power1.out' },
-      0.28,
-    )
-    .to(
-      words,
-      { opacity: 1, stagger: 0.018, duration: 0.45, ease: 'none' },
-      0.34,
-    )
-    .to(
-      railThumb,
-      { scaleY: 1, duration: 0.6, ease: 'none' },
-      0.32,
-    );
+  const mm = gsap.matchMedia();
+
+  mm.add(
+    {
+      isDesktop: '(min-width: 768px)',
+      isMobile: '(max-width: 767px)',
+    },
+    (context) => {
+      const { isDesktop } = context.conditions;
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: isDesktop ? '+=2000' : '+=1250',
+          pin: stage,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate(self) {
+            if (introLayer) {
+              introLayer.style.pointerEvents = self.progress > 0.2 ? 'none' : 'auto';
+            }
+          },
+        },
+      });
+
+      // 1. Expand left grainy frosted glass curtain smoothly across viewport
+      if (isDesktop && blurCurtain) {
+        tl.fromTo(
+          blurCurtain,
+          { width: '50%', '--blur-edge': '100%' },
+          { width: '150%', '--blur-edge': '70%', duration: 1.0 },
+          0,
+        );
+      }
+      if (blurFill) {
+        tl.to(blurFill, { backgroundColor: 'rgba(11, 22, 39, 0.56)', duration: 1.0 }, 0);
+      }
+
+      // 2. Blur out hero eyebrow, H1 words, and CTAs smoothly
+      const introTargets = [introMeta, ...introWords, introCtas].filter(Boolean);
+      tl.to(
+        introTargets,
+        {
+          opacity: 0,
+          filter: 'blur(16px)',
+          y: -14,
+          duration: 0.55,
+          stagger: 0.06,
+        },
+        0.04,
+      );
+
+      // 3. Reveal manifesto stage and scrub every character from blurred/muted to crisp white
+      tl.to(manifestoLayer, { opacity: 1, duration: 0.35 }, 0.72);
+      tl.to(
+        chars,
+        {
+          opacity: 1,
+          filter: 'blur(0px)',
+          duration: 0.35,
+          stagger: { amount: 2.5 },
+        },
+        0.95,
+      );
+
+      if (railThumb) {
+        tl.to(railThumb, { scaleY: 1, duration: 2.85 }, 0.95);
+      }
+
+      // Brief breathing hold at full clarity before unpinning
+      tl.to({}, { duration: 0.45 });
+
+      return () => {
+        if (introLayer) introLayer.style.pointerEvents = 'auto';
+      };
+    },
+  );
 }

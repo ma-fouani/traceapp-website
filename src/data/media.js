@@ -12,7 +12,7 @@ export const MEDIA = {
   cardProcessing: './media/card-processing.jpg',
   cardPackaging: './media/card-packaging.jpg',
   screenshots: {
-    logo: './assets/logo.svg',
+    logo: './assets/logo-icon.svg',
     dashboard: './assets/screenshots/dashboard-overview.png',
     receiving: './assets/screenshots/receiving-list.png',
     disassembly: './assets/screenshots/disassembly-plans.png',

@@ -1,35 +1,38 @@
 /* ==========================================================================
-   TraceApp design tokens — inspired by traced.life
-   Warm olive-charcoal · espresso · taupe · stone · botanical sage · amber
+   TraceApp design tokens — TraceApp Brand Blue + traced.life editorial craft
+   Deep Navy (#0F1B2D) · Ink (#182942) · Ice-Blue (#E8F3FF) · TraceApp Blue (#0095FF / #3E97FF)
    ========================================================================== */
 
 :root {
-  /* Dark / olive-charcoal family */
-  --color-dark-primary: #413f32;
-  --color-dark-primary-80: #6d6c64;
-  --color-dark-primary-70: #7a7970;
-  --color-dark-primary-50: #a09f98;
-  --color-dark-secondary: #201f1a;
-  --color-bg-taupe: #615e50;
+  /* Dark / deep navy-slate family */
+  --color-dark-primary: #182942;
+  --color-dark-primary-80: #3f516b;
+  --color-dark-primary-70: #5b6d85;
+  --color-dark-primary-50: #8ea0b8;
+  --color-dark-secondary: #0f1b2d;
+  --color-bg-taupe: #1e3352;
 
-  /* Light / stone family */
-  --color-light: #f5f5f5;
-  --color-light-70: #f8f8f8;
+  /* Light / crisp blue-white family */
+  --color-light: #f5f8fa;
+  --color-light-70: #f8fbfe;
   --color-white: #ffffff;
 
-  /* Botanical sage */
-  --color-sage: #c7d2ac;
-  --color-sage-70: #d8e0c5;
-  --color-sage-50: #e3e9d5;
-  --color-sage-30: #eef1e6;
+  /* Soft ice-blue & sky surfaces */
+  --color-sage: #bfdfff;
+  --color-sage-70: #d6eaff;
+  --color-sage-50: #e8f3ff;
+  --color-sage-30: #f1f7fe;
 
-  /* Telemetry amber + neutrals */
-  --color-amber: #ebab66;
-  --color-amber-soft: #f9e6d1;
-  --color-stone: #e1dcd7;
+  /* Brand blue accents + cool neutrals */
+  --color-brand: #0095ff;
+  --color-brand-soft: #3e97ff;
+  --color-brand-deep: #1665d8;
+  --color-amber: #3e97ff;
+  --color-amber-soft: #dceeff;
+  --color-stone: #dbe5f0;
 
   /* Typography */
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-serif: 'Newsreader', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -48,15 +51,15 @@
   --dur-slow: 720ms;
 
   /* Shadows */
-  --shadow-soft: 0 10px 30px -12px rgba(32, 31, 26, 0.18);
-  --shadow-float: 0 24px 60px -24px rgba(32, 31, 26, 0.35);
-  --shadow-inset-hair: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --shadow-soft: 0 10px 30px -12px rgba(15, 27, 45, 0.18);
+  --shadow-float: 0 24px 60px -24px rgba(15, 27, 45, 0.32);
+  --shadow-inset-hair: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 
   /* Layout */
   --site-max: 105rem;
   --site-gutter: 1.25rem;
   --header-h: 4.5rem;
 
-  /* Grain texture (fractal noise SVG data-URI) */
-  --grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Film grain texture (traced.life fractal noise SVG data-URI) */
+  --grain-url: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23a)' d='M0 0h200v200H0z'/%3E%3C/svg%3E");
 }

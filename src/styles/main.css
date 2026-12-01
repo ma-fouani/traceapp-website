@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TraceApp website — main stylesheet (Tailwind v4 + traced.life-inspired system)
+   TraceApp website — main stylesheet (Tailwind v4 + traced.life craft in TraceApp Blue)
    ========================================================================== */
 
 @import "tailwindcss";
@@ -8,29 +8,30 @@
 
 /* --------------------------------------------------------------------------
    Tailwind theme bridge — exposes the tokens as utilities
-   e.g. bg-dark-primary, text-sage, bg-sage-50, border-stone, font-serif,
-        font-sans, font-mono, text-amber, bg-bg-taupe
-   (values mirror tokens.css so utilities and raw var() usage stay identical)
+   e.g. bg-dark-primary, bg-dark-secondary, text-brand, bg-sage-50, font-serif
    -------------------------------------------------------------------------- */
 @theme {
-  --color-dark-primary: #413f32;
-  --color-dark-primary-80: #6d6c64;
-  --color-dark-primary-70: #7a7970;
-  --color-dark-primary-50: #a09f98;
-  --color-dark-secondary: #201f1a;
-  --color-bg-taupe: #615e50;
-  --color-light: #f5f5f5;
-  --color-light-70: #f8f8f8;
+  --color-dark-primary: #182942;
+  --color-dark-primary-80: #3f516b;
+  --color-dark-primary-70: #5b6d85;
+  --color-dark-primary-50: #8ea0b8;
+  --color-dark-secondary: #0f1b2d;
+  --color-bg-taupe: #1e3352;
+  --color-light: #f5f8fa;
+  --color-light-70: #f8fbfe;
   --color-white: #ffffff;
-  --color-sage: #c7d2ac;
-  --color-sage-70: #d8e0c5;
-  --color-sage-50: #e3e9d5;
-  --color-sage-30: #eef1e6;
-  --color-amber: #ebab66;
-  --color-amber-soft: #f9e6d1;
-  --color-stone: #e1dcd7;
+  --color-sage: #bfdfff;
+  --color-sage-70: #d6eaff;
+  --color-sage-50: #e8f3ff;
+  --color-sage-30: #f1f7fe;
+  --color-brand: #0095ff;
+  --color-brand-soft: #3e97ff;
+  --color-brand-deep: #1665d8;
+  --color-amber: #3e97ff;
+  --color-amber-soft: #dceeff;
+  --color-stone: #dbe5f0;
 
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-serif: 'Newsreader', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -42,7 +43,7 @@
    -------------------------------------------------------------------------- */
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
@@ -57,7 +58,7 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .page-wrapper {
@@ -79,7 +80,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-amber);
+    outline: 2px solid var(--color-brand-soft);
     outline-offset: 3px;
   }
 
@@ -88,60 +89,19 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   Lenis smooth scrolling — Lenis owns scroll, so native smooth is disabled
-   and the default scrollbar is hidden for a clean presentation canvas.
-   -------------------------------------------------------------------------- */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-html.lenis,
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
-html.lenis {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-html.lenis::-webkit-scrollbar,
-html.lenis body::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-/* Thin, warm scrollbars for inner scroll areas (logs, drawers, modals) */
-.scroll-thin,
-[data-lenis-prevent] {
+/* Clean, subtle scrollbars for inner scroll containers (drawers, modals, tables) */
+.scroll-thin {
   scrollbar-width: thin;
-  scrollbar-color: rgba(160, 159, 152, 0.55) transparent;
+  scrollbar-color: rgba(91, 109, 133, 0.45) transparent;
 }
 
-.scroll-thin::-webkit-scrollbar,
-[data-lenis-prevent]::-webkit-scrollbar {
+.scroll-thin::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
-.scroll-thin::-webkit-scrollbar-thumb,
-[data-lenis-prevent]::-webkit-scrollbar-thumb {
-  background: rgba(160, 159, 152, 0.55);
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(91, 109, 133, 0.45);
   border-radius: 999px;
 }
 
@@ -153,15 +113,21 @@ html.lenis body::-webkit-scrollbar {
   display: none;
 }
 
+.overflow-x-clip {
+  overflow-x: clip;
+}
+
 /* --------------------------------------------------------------------------
    Components
    -------------------------------------------------------------------------- */
 @layer components {
-  /* ---------- Typography ---------- */
+  /* ---------- Typography (wide Newsreader serif, normal width, airy rhythm) ---------- */
   .font-serif-display {
     font-family: var(--font-serif);
     font-weight: 400;
-    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
   }
 
   .font-sans-ui {
@@ -175,18 +141,20 @@ html.lenis body::-webkit-scrollbar {
 
   .h1-editorial {
     font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(2.65rem, 4.4vw, 4.25rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-weight: 300;
+    font-optical-sizing: auto;
+    font-size: clamp(2.5rem, 4.3vw, 4.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
   .h2-editorial {
     font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 3.3vw, 3.1rem);
-    line-height: 1.08;
+    font-weight: 300;
+    font-optical-sizing: auto;
+    font-size: clamp(1.95rem, 3.2vw, 3.05rem);
+    line-height: 1.1;
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
@@ -194,15 +162,17 @@ html.lenis body::-webkit-scrollbar {
   .h3-editorial {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(1.45rem, 2vw, 1.85rem);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
+    font-size: clamp(1.4rem, 1.95vw, 1.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
   .serif-italic {
     font-family: var(--font-serif);
     font-style: italic;
+    font-weight: 400;
   }
 
   .body-muted {
@@ -231,71 +201,87 @@ html.lenis body::-webkit-scrollbar {
     margin-inline: auto;
   }
 
-  /* ---------- MANDATORY GRAINY FROST GLASS SYSTEM ---------- */
+  /* ---------- TRACED.LIFE FILM GRAIN & TRANSLUCENT FROSTED GLASS ---------- */
+  .noise,
+  .noise-overlay,
   .glass-frost,
-  .glass-frost-dark,
-  .noise-overlay {
+  .glass-frost-dark {
     position: relative;
     isolation: isolate;
   }
 
   .glass-frost {
-    background: linear-gradient(120deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58));
-    -webkit-backdrop-filter: blur(22px) saturate(135%);
-    backdrop-filter: blur(22px) saturate(135%);
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.78), rgba(240, 247, 255, 0.56));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     box-shadow:
-      0 18px 44px -22px rgba(32, 31, 26, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      0 14px 36px -20px rgba(15, 27, 45, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
     color: var(--color-dark-primary);
   }
 
   .glass-frost-dark {
-    background: linear-gradient(130deg, rgba(65, 63, 50, 0.62), rgba(32, 31, 26, 0.56));
-    -webkit-backdrop-filter: blur(36px) saturate(125%);
-    backdrop-filter: blur(36px) saturate(125%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(135deg, rgba(15, 27, 45, 0.52), rgba(11, 20, 36, 0.44));
+    -webkit-backdrop-filter: blur(40px);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(191, 223, 255, 0.14);
     box-shadow:
-      0 24px 60px -28px rgba(0, 0, 0, 0.55),
+      0 24px 60px -28px rgba(7, 15, 28, 0.55),
       inset 0 1px 0 rgba(255, 255, 255, 0.08);
     color: var(--color-white);
   }
 
-  /* Crisp fractal-noise grain layered over every frost surface */
-  .glass-frost::before,
-  .glass-frost-dark::before,
-  .noise-overlay::before {
+  /* Visible fractal-noise film grain using mix-blend-mode: normal */
+  .noise::before,
+  .noise-overlay::before,
+  .glass-frost-dark::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
     border-radius: inherit;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23a)' d='M0 0h200v200H0z'/%3E%3C/svg%3E");
     background-repeat: repeat;
-    background-size: 220px 220px;
     opacity: 0.22;
-    mix-blend-mode: overlay;
+    mix-blend-mode: normal;
     pointer-events: none;
   }
 
-  /* Child content always sits above the grain */
+  /* Subtle tactile grain for light translucent glass */
+  .glass-frost::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23a)' d='M0 0h200v200H0z'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    opacity: 0.12;
+    mix-blend-mode: normal;
+    pointer-events: none;
+  }
+
+  /* Child content sits above the grain layer */
+  .noise > *,
+  .noise-overlay > *,
   .glass-frost > *,
-  .glass-frost-dark > *,
-  .noise-overlay > * {
+  .glass-frost-dark > * {
     position: relative;
     z-index: 2;
   }
 
-  /* Opt-out helper for absolutely positioned children inside frost surfaces */
+  /* Opt-out helper for absolutely positioned children inside frost/grain surfaces */
+  .noise > .frost-abs,
+  .noise-overlay > .frost-abs,
   .glass-frost > .frost-abs,
-  .glass-frost-dark > .frost-abs,
-  .noise-overlay > .frost-abs {
+  .glass-frost-dark > .frost-abs {
     position: absolute;
   }
 
-  /* Stronger grain variant for large hero/footer curtains */
+  /* Stronger film grain for hero curtains & atmospheric footers */
   .noise-strong::before {
-    opacity: 0.32;
+    opacity: 0.28;
   }
 
   /* ---------- Mono pills ---------- */
@@ -325,21 +311,21 @@ html.lenis body::-webkit-scrollbar {
   .mono-pill-light {
     background: var(--color-white);
     color: var(--color-dark-primary);
-    border-color: rgba(65, 63, 50, 0.08);
+    border-color: rgba(15, 27, 45, 0.08);
   }
 
   .mono-pill--sage,
   .mono-pill-sage {
     background: var(--color-sage-50);
     color: var(--color-dark-primary);
-    border-color: rgba(65, 63, 50, 0.08);
+    border-color: rgba(15, 27, 45, 0.08);
   }
 
   .mono-pill--dark,
   .mono-pill-dark {
     background: var(--color-dark-primary);
     color: var(--color-white);
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.1);
   }
 
   .mono-pill--outline,
@@ -354,19 +340,19 @@ html.lenis body::-webkit-scrollbar {
     background: rgba(255, 255, 255, 0.14);
     color: var(--color-white);
     border-color: rgba(255, 255, 255, 0.22);
-    -webkit-backdrop-filter: blur(14px) saturate(130%);
-    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 
-  /* ---------- Amber telemetry dot ---------- */
+  /* ---------- Brand blue telemetry dot ---------- */
   .amber-dot {
     display: inline-block;
     flex: none;
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 999px;
-    background: var(--color-amber);
-    box-shadow: 0 0 0 3px rgba(235, 171, 102, 0.22), 0 0 14px 2px rgba(235, 171, 102, 0.65);
+    background: #3e97ff;
+    box-shadow: 0 0 0 3px rgba(62, 151, 255, 0.24), 0 0 14px 2px rgba(0, 149, 255, 0.6);
     animation: amber-pulse 2.4s ease-in-out infinite;
   }
 
@@ -376,8 +362,8 @@ html.lenis body::-webkit-scrollbar {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 999px;
-    background: var(--color-sage);
-    box-shadow: 0 0 0 3px rgba(199, 210, 172, 0.25), 0 0 12px 2px rgba(199, 210, 172, 0.6);
+    background: #bfdfff;
+    box-shadow: 0 0 0 3px rgba(191, 223, 255, 0.25), 0 0 12px 2px rgba(62, 151, 255, 0.45);
   }
 
   /* ---------- Buttons ---------- */
@@ -432,7 +418,7 @@ html.lenis body::-webkit-scrollbar {
     border-radius: 999px;
     background: var(--color-white);
     color: var(--color-dark-primary);
-    border: 1px solid rgba(65, 63, 50, 0.12);
+    border: 1px solid rgba(15, 27, 45, 0.12);
     transition:
       background-color var(--dur-fast) ease,
       color var(--dur-fast) ease,
@@ -558,7 +544,7 @@ html.lenis body::-webkit-scrollbar {
     place-items: center;
     padding: clamp(1.25rem, 3vw, 2.5rem);
     border-radius: 50%;
-    background: radial-gradient(ellipse at 50% 45%, var(--color-sage-70) 0%, var(--color-sage) 55%, rgba(199, 210, 172, 0) 75%);
+    background: radial-gradient(ellipse at 50% 45%, var(--color-sage-70) 0%, var(--color-sage) 55%, rgba(191, 223, 255, 0) 75%);
     isolation: isolate;
   }
 
@@ -569,9 +555,9 @@ html.lenis body::-webkit-scrollbar {
     z-index: 0;
     border-radius: inherit;
     background-image: var(--grain-url);
-    background-size: 220px 220px;
-    opacity: 0.22;
-    mix-blend-mode: overlay;
+    background-repeat: repeat;
+    opacity: 0.2;
+    mix-blend-mode: normal;
     pointer-events: none;
   }
 
@@ -584,7 +570,7 @@ html.lenis body::-webkit-scrollbar {
     border-radius: 50%;
     -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 92%, transparent 100%);
     mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 92%, transparent 100%);
-    filter: drop-shadow(0 24px 48px rgba(65, 63, 50, 0.28));
+    filter: drop-shadow(0 24px 48px rgba(15, 27, 45, 0.24));
     isolation: isolate;
     transform: translateZ(0);
   }
@@ -605,8 +591,8 @@ html.lenis body::-webkit-scrollbar {
     inset: 0;
     border-radius: inherit;
     box-shadow:
-      inset 0 0 36px 8px rgba(65, 63, 50, 0.28),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      inset 0 0 36px 8px rgba(15, 27, 45, 0.22),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.3);
     pointer-events: none;
   }
 
@@ -629,7 +615,7 @@ html.lenis body::-webkit-scrollbar {
   .card-white {
     background: var(--color-white);
     border-radius: var(--radius-lg);
-    box-shadow: 0 1px 0 rgba(65, 63, 50, 0.04), 0 18px 40px -28px rgba(32, 31, 26, 0.25);
+    box-shadow: 0 1px 0 rgba(15, 27, 45, 0.04), 0 18px 40px -28px rgba(15, 27, 45, 0.22);
   }
 
   .shot-frame {
@@ -700,10 +686,10 @@ html.lenis body::-webkit-scrollbar {
 @keyframes amber-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 3px rgba(235, 171, 102, 0.22), 0 0 14px 2px rgba(235, 171, 102, 0.65);
+    box-shadow: 0 0 0 3px rgba(62, 151, 255, 0.24), 0 0 14px 2px rgba(0, 149, 255, 0.6);
   }
   50% {
-    box-shadow: 0 0 0 5px rgba(235, 171, 102, 0.12), 0 0 22px 4px rgba(235, 171, 102, 0.85);
+    box-shadow: 0 0 0 5px rgba(62, 151, 255, 0.14), 0 0 22px 4px rgba(0, 149, 255, 0.85);
   }
 }
 
