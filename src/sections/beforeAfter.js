@@ -43,11 +43,11 @@ const COMPARE_PAIRS = [
     id: 'traceability',
     tab: 'Visual Traceability',
     legacyLabel: 'Legacy Output · Static Monochrome PDF',
-    modernLabel: 'TraceApp · Full Lot Trace & Live Profit',
+    modernLabel: 'TraceApp · Live Traceability Table',
     legacyImg: MEDIA.legacy.traceabilityReport,
-    modernImg: MEDIA.screenshots.traceabilityTree,
+    modernImg: MEDIA.screenshots.traceabilityList,
     legacyAlt: 'Legacy static black-and-white lot consumption PDF dump',
-    modernAlt: 'TraceApp interactive full-lot traceability tree with live profit breakdown',
+    modernAlt: 'TraceApp live traceability table showing suppliers, lots, steps, sibling SKUs, and one-click recall',
     roles: {
       operator: 'Follow suppliers, cold storage, lots, sibling SKUs, and customers together.',
       qa: 'Trigger instant recall across every sibling cut from one graph.',
@@ -124,7 +124,7 @@ export function renderBeforeAfter() {
           (m) => `
           <div class="card-white flex flex-col justify-between p-5 transition-transform duration-300 hover:-translate-y-0.5">
             <div class="font-mono-tech text-[10px] uppercase tracking-[0.11em] text-[#5b6d85]">${m.label}</div>
-            <div class="mt-2.5 text-[12.5px] text-[#5b6d85] line-through decoration-[#3e97ff]/70">${m.before}</div>
+            <div class="mt-2.5 text-[12.5px] text-[#5b6d85]">Legacy: ${m.before}</div>
             <div class="mt-1 font-serif-display text-[1.4rem] font-light leading-tight text-[#0f1b2d]">${m.after}</div>
           </div>`,
         ).join('')}
@@ -132,7 +132,7 @@ export function renderBeforeAfter() {
 
       <!-- Centered Comparison Column (Tabs + Stage + Takeaways) -->
       <div class="col-span-4 mx-auto mt-10 w-full max-w-[980px] md:col-span-12">
-        <!-- Pair Switcher Tabs + Quick Curtain Presets -->
+        <!-- Pair Switcher Tabs -->
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Compare Legacy vs TraceApp screens">
             ${COMPARE_PAIRS.map(
@@ -151,12 +151,6 @@ export function renderBeforeAfter() {
                 ${pair.tab}
               </button>`,
             ).join('')}
-          </div>
-
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-ba-preset="88" class="rounded-full border border-[#182942]/15 bg-white/85 px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.09em] text-[#182942] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white">Legacy</button>
-            <button type="button" data-ba-preset="50" class="rounded-full border border-[#182942]/15 bg-white/85 px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.09em] text-[#182942] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white">50 / 50</button>
-            <button type="button" data-ba-preset="10" class="rounded-full bg-[#0f1b2d] px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.09em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#182942]">TraceApp</button>
           </div>
         </div>
 
@@ -191,28 +185,10 @@ export function renderBeforeAfter() {
               />
             </div>
 
-            <!-- Top-left Legacy badge -->
-            <div
-              class="glass-frost-dark pointer-events-none left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-white"
-              style="position:absolute"
-            >
-              <span class="relative z-[2] h-2 w-2 rounded-full bg-[#8ea0b8]"></span>
-              <span id="ba-legacy-label" class="relative z-[2] font-mono-tech text-[10px] uppercase tracking-[0.1em]">${first.legacyLabel}</span>
-            </div>
-
-            <!-- Top-right TraceApp badge -->
-            <div
-              class="glass-frost pointer-events-none right-4 top-4 z-20 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[#0f1b2d]"
-              style="position:absolute"
-            >
-              <span class="amber-dot relative z-[2]" style="width:7px;height:7px"></span>
-              <span id="ba-modern-label" class="relative z-[2] font-mono-tech text-[10px] uppercase tracking-[0.1em]">${first.modernLabel}</span>
-            </div>
-
-            <!-- Vertical Divider + Centered Grainy Frost Drag Handle -->
+            <!-- Vertical Divider + Centered Grainy Frost Drag Handle (z-20 so white line crosses behind top z-30 tags) -->
             <div
               id="ba-divider"
-              class="pointer-events-none absolute inset-y-0 z-30 -ml-[1px] flex w-[2px] items-center justify-center bg-white/95 shadow-[0_0_24px_rgba(15,27,45,0.65)]"
+              class="pointer-events-none absolute inset-y-0 z-20 -ml-[1px] flex w-[2px] items-center justify-center bg-white/95 shadow-[0_0_24px_rgba(15,27,45,0.65)]"
               style="left: var(--ba-split);"
             >
               <div class="glass-frost-dark ba-handle-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/50 text-white shadow-2xl">
@@ -220,13 +196,31 @@ export function renderBeforeAfter() {
               </div>
             </div>
 
-            <!-- Accessible Full-Stage Range Input -->
+            <!-- Top-left Legacy badge (z-30 above divider line) -->
+            <div
+              class="glass-frost-dark pointer-events-none left-4 top-4 z-30 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-white"
+              style="position:absolute"
+            >
+              <span class="relative z-[2] h-2 w-2 rounded-full bg-[#8ea0b8]"></span>
+              <span id="ba-legacy-label" class="relative z-[2] font-mono-tech text-[10px] uppercase tracking-[0.1em]">${first.legacyLabel}</span>
+            </div>
+
+            <!-- Top-right TraceApp badge (z-30 above divider line) -->
+            <div
+              class="glass-frost pointer-events-none right-4 top-4 z-30 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[#0f1b2d]"
+              style="position:absolute"
+            >
+              <span class="amber-dot relative z-[2]" style="width:7px;height:7px"></span>
+              <span id="ba-modern-label" class="relative z-[2] font-mono-tech text-[10px] uppercase tracking-[0.1em]">${first.modernLabel}</span>
+            </div>
+
+            <!-- Accessible Full-Stage Range Input (0% to 100% full reveal) -->
             <label for="ba-range" class="sr-only">Drag to compare Legacy screen with TraceApp</label>
             <input
               id="ba-range"
               type="range"
-              min="4"
-              max="96"
+              min="0"
+              max="100"
               value="50"
               aria-label="Comparison split percentage"
               class="absolute inset-0 z-40 h-full w-full cursor-ew-resize opacity-0"
@@ -268,10 +262,9 @@ export function initBeforeAfter(gsap, ScrollTrigger) {
   if (!section || !stage || !range) return;
 
   const tabs = Array.from(section.querySelectorAll('[data-ba-tab]'));
-  const presetBtns = Array.from(section.querySelectorAll('[data-ba-preset]'));
 
   const setSplit = (pct) => {
-    const clamped = Math.max(4, Math.min(96, Number(pct)));
+    const clamped = Math.max(0, Math.min(100, Number(pct)));
     stage.style.setProperty('--ba-split', `${clamped}%`);
     range.value = String(Math.round(clamped));
   };
@@ -279,23 +272,6 @@ export function initBeforeAfter(gsap, ScrollTrigger) {
   range.addEventListener('input', () => setSplit(range.value));
   range.addEventListener('pointerdown', () => stage.classList.add('is-dragging'));
   window.addEventListener('pointerup', () => stage.classList.remove('is-dragging'));
-
-  presetBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = Number(btn.getAttribute('data-ba-preset') || 50);
-      if (gsap) {
-        const state = { val: Number(range.value) };
-        gsap.to(state, {
-          val: target,
-          duration: 0.65,
-          ease: 'power3.out',
-          onUpdate: () => setSplit(state.val),
-        });
-      } else {
-        setSplit(target);
-      }
-    });
-  });
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {

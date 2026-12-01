@@ -49,9 +49,18 @@ export function renderHero() {
         <source src="${MEDIA.heroVideo}" type="video/mp4" />
       </video>`
     : `<img
+        id="hero-empty-img"
         src="${MEDIA.heroPoster}"
-        alt="Modern stainless-steel Halal meat and poultry processing facility"
+        alt="Modern stainless-steel Halal meat and poultry processing facility before shift start"
         class="h-full w-full object-cover object-center"
+        decoding="async"
+      />
+      <img
+        id="hero-active-img"
+        src="${MEDIA.heroPosterActive}"
+        alt="Halal meat processing team actively cutting beef and packing cartons on the production floor"
+        class="absolute inset-0 h-full w-full object-cover object-center will-change-[clip-path]"
+        style="clip-path: inset(0 50% 0 0);"
         decoding="async"
       />`;
 
@@ -63,10 +72,10 @@ export function renderHero() {
     class="relative overflow-hidden bg-[#0f1b2d] text-white"
   >
     <div id="hero-pin-stage" class="relative flex min-h-screen w-full flex-col justify-center overflow-hidden">
-      <!-- Crisp static full-bleed backdrop (zero Ken Burns under frosted blur) -->
+      <!-- Crisp static full-bleed backdrop (empty hall -> populated hall via pure GPU opacity crossfade) -->
       <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#182942]">
         ${mediaLayer}
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0f1b2d]/55 via-[#0f1b2d]/12 to-[#0f1b2d]/28"></div>
+        <div id="hero-scrim" class="absolute inset-0 bg-gradient-to-t from-[#0f1b2d]/55 via-[#0f1b2d]/12 to-[#0f1b2d]/28 will-change-[opacity]"></div>
       </div>
 
       <!-- 50/50 Dark Blue Grainy Frosted Curtain (expands smoothly across viewport on scroll) -->
@@ -166,6 +175,8 @@ export function initHero(gsap, ScrollTrigger) {
   const stage = document.getElementById('hero-pin-stage');
   const blurCurtain = document.getElementById('hph-blur');
   const blurFill = document.getElementById('hph-blur-fill');
+  const activeImg = document.getElementById('hero-active-img');
+  const scrim = document.getElementById('hero-scrim');
   const introLayer = document.getElementById('hero-intro-layer');
   const introMeta = document.getElementById('hero-intro-meta');
   const introCtas = document.getElementById('hero-intro-ctas');
@@ -214,7 +225,7 @@ export function initHero(gsap, ScrollTrigger) {
         },
       });
 
-      // 1. Expand left grainy frosted glass curtain smoothly across viewport
+      // 1. Expand left grainy frosted glass curtain & wipe-reveal populated hall from 50% -> 100% in lockstep
       if (isDesktop && blurCurtain) {
         tl.fromTo(
           blurCurtain,
@@ -223,11 +234,19 @@ export function initHero(gsap, ScrollTrigger) {
           0,
         );
       }
+      if (activeImg) {
+        tl.fromTo(
+          activeImg,
+          { clipPath: 'inset(0 50% 0 0)' },
+          { clipPath: 'inset(0 0% 0 0)', duration: 0.85 },
+          0,
+        );
+      }
       if (blurFill) {
         tl.to(blurFill, { backgroundColor: 'rgba(11, 22, 39, 0.56)', duration: 1.0 }, 0);
       }
 
-      // 2. Blur out hero eyebrow, H1 words, and CTAs smoothly
+      // 2. Blur out hero eyebrow, H1 words, and primary CTA smoothly
       const introTargets = [introMeta, ...introWords, introCtas].filter(Boolean);
       tl.to(
         introTargets,
@@ -258,7 +277,7 @@ export function initHero(gsap, ScrollTrigger) {
         tl.to(railThumb, { scaleY: 1, duration: 2.85 }, 0.95);
       }
 
-      // Brief breathing hold at full clarity before unpinning
+      // Brief breathing hold at full clarity before continuing normally into #difference
       tl.to({}, { duration: 0.45 });
 
       return () => {

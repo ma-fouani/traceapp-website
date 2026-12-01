@@ -139,13 +139,7 @@ function renderVisualSvg(index, prefix) {
   }
 
   if (index === 1) {
-    // 02 · PRODUCTION: 4-row step & cost meter (RECIPE BOM, LABOR COST $71, WASTE 45 KG, OUTPUT 334 KG) + 99.1% YIELD ring
-    const rows = [
-      { label: 'RECIPE BOM', w: 344, fill: 344, val: '379 KG' },
-      { label: 'LABOR COST', w: 344, fill: 248, val: '$71' },
-      { label: 'WASTE TRACKED', w: 344, fill: 118, val: '45 KG' },
-      { label: 'OUTPUT YIELD', w: 344, fill: 326, val: '334 KG' },
-    ];
+    // 02 · PRODUCTION: Honest recipe math (379 KG input = 334 KG yield [88.1%] + 45 KG trim/waste [11.9%]) + $71 labor
     return `
     <svg viewBox="0 0 668 655" class="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -162,6 +156,10 @@ function renderVisualSvg(index, prefix) {
           <stop offset="0%" stop-color="#3e97ff"/>
           <stop offset="100%" stop-color="#e8f3ff"/>
         </linearGradient>
+        <linearGradient id="waste-${p}" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#fcd34d"/>
+        </linearGradient>
         <filter id="glow-${p}" filterUnits="userSpaceOnUse" x="-160" y="-160" width="988" height="975">
           <feGaussianBlur stdDeviation="4.5" result="b"/>
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -171,30 +169,52 @@ function renderVisualSvg(index, prefix) {
       <rect width="668" height="655" fill="url(#bg-${p})"/>
       <rect width="668" height="655" fill="url(#orb-${p})"/>
 
-      <!-- Yield circular gauge upper-right -->
+      <!-- Yield circular gauge upper-right (334 / 379 = 88.1%) -->
       <g transform="translate(494 176)">
         <circle r="84" fill="#0f1b2d" fill-opacity="0.38" stroke="#bfdfff" stroke-opacity="0.22" stroke-width="1.5"/>
         <circle r="66" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="7"/>
         <circle r="66" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"
-          stroke-dasharray="408 420" transform="rotate(-90)" filter="url(#glow-${p})" class="hiw-ring-pulse"/>
-        <text y="6" text-anchor="middle" fill="#ffffff" font-family="Newsreader, Georgia, serif" font-size="35" font-weight="300">99.1%</text>
+          stroke-dasharray="365 420" transform="rotate(-90)" filter="url(#glow-${p})" class="hiw-ring-pulse"/>
+        <text y="6" text-anchor="middle" fill="#ffffff" font-family="Newsreader, Georgia, serif" font-size="35" font-weight="300">88.1%</text>
         <text y="28" text-anchor="middle" fill="#bfdfff" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">LIVE YIELD</text>
       </g>
 
-      <!-- Live production step & cost meter -->
+      <!-- Live production step, yield/trim breakdown & labor meter -->
       <g transform="translate(64 256)">
         <text y="-24" fill="#bfdfff" fill-opacity="0.82" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">PREDEFINED RECIPE · LIVE COSTING</text>
-        ${rows
-          .map(
-            (st, idx) => `
-          <g transform="translate(0 ${idx * 68})">
-            <text y="0" fill="#ffffff" fill-opacity="0.92" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8">${st.label}</text>
-            <text x="${st.w}" y="0" text-anchor="end" fill="#bfdfff" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">${st.val}</text>
-            <rect y="12" width="${st.w}" height="12" rx="6" fill="#ffffff" fill-opacity="0.13"/>
-            <rect y="12" width="${st.fill}" height="12" rx="6" fill="url(#bar-${p})" filter="url(#glow-${p})"/>
-          </g>`,
-          )
-          .join('')}
+
+        <!-- Row 1: Recipe Input (100%) -->
+        <g transform="translate(0 0)">
+          <text y="0" fill="#ffffff" fill-opacity="0.92" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8">RECIPE INPUT</text>
+          <text x="344" y="0" text-anchor="end" fill="#bfdfff" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">379 KG</text>
+          <rect y="12" width="344" height="12" rx="6" fill="#ffffff" fill-opacity="0.13"/>
+          <rect y="12" width="344" height="12" rx="6" fill="url(#bar-${p})" filter="url(#glow-${p})"/>
+        </g>
+
+        <!-- Row 2: Output Yield (88.1% = 303px) -->
+        <g transform="translate(0 68)">
+          <text y="0" fill="#ffffff" fill-opacity="0.92" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8">OUTPUT YIELD</text>
+          <text x="344" y="0" text-anchor="end" fill="#bfdfff" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">334 KG · 88.1%</text>
+          <rect y="12" width="344" height="12" rx="6" fill="#ffffff" fill-opacity="0.13"/>
+          <rect y="12" width="303" height="12" rx="6" fill="url(#bar-${p})" filter="url(#glow-${p})"/>
+        </g>
+
+        <!-- Row 3: Trim & Waste Loss (11.9% = 41px subtracted from right edge of input) -->
+        <g transform="translate(0 136)">
+          <text y="0" fill="#ffffff" fill-opacity="0.92" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8">TRIM &amp; WASTE</text>
+          <text x="344" y="0" text-anchor="end" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">-45 KG · 11.9%</text>
+          <rect y="12" width="344" height="12" rx="6" fill="#ffffff" fill-opacity="0.10"/>
+          <rect y="12" width="303" height="12" rx="6" fill="#3e97ff" fill-opacity="0.18"/>
+          <rect x="303" y="12" width="41" height="12" rx="6" fill="url(#waste-${p})" filter="url(#glow-${p})"/>
+        </g>
+
+        <!-- Row 4: Labor Cost -->
+        <g transform="translate(0 204)">
+          <text y="0" fill="#ffffff" fill-opacity="0.92" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8">LABOR COST</text>
+          <text x="344" y="0" text-anchor="end" fill="#bfdfff" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">$71 · $0.21/KG</text>
+          <rect y="12" width="344" height="12" rx="6" fill="#ffffff" fill-opacity="0.13"/>
+          <rect y="12" width="212" height="12" rx="6" fill="url(#bar-${p})" filter="url(#glow-${p})"/>
+        </g>
       </g>
     </svg>`;
   }
@@ -345,11 +365,11 @@ function renderVisualSvg(index, prefix) {
         <polygon points="344,315 398,288 398,334 344,361" fill="url(#bin-right-${p})"/>
       </g>
 
-      <!-- Vertical beacon & bin callout -->
-      <line x1="336" y1="284" x2="336" y2="162" stroke="#ffffff" stroke-opacity="0.72" stroke-dasharray="3 5" stroke-width="1.4"/>
-      <circle cx="336" cy="284" r="6" fill="#ffffff" filter="url(#glow-${p})"/>
-      <g transform="translate(216 118)">
-        <rect width="240" height="44" rx="22" fill="#0f1b2d" fill-opacity="0.65" stroke="#bfdfff" stroke-opacity="0.48"/>
+      <!-- Downward beacon & bin callout cleanly positioned below rack -->
+      <path d="M 344 361 L 344 494 L 484 494 L 484 522" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-dasharray="3 5" stroke-width="1.4"/>
+      <circle cx="344" cy="361" r="5.5" fill="#ffffff" filter="url(#glow-${p})"/>
+      <g transform="translate(362 522)">
+        <rect width="244" height="44" rx="22" fill="#0f1b2d" fill-opacity="0.68" stroke="#bfdfff" stroke-opacity="0.48"/>
         <circle cx="22" cy="22" r="4.5" fill="#3e97ff"/>
         <text x="38" y="26" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.4">CHL-A01-B05 · 1.9°C</text>
       </g>
@@ -422,71 +442,106 @@ function renderVisualSvg(index, prefix) {
     </svg>`;
   }
 
-  // 06 · FORECAST: Glowing demand-vs-available curve + pulsing 3 SHORTAGES -> 2 SMART POS · $9.5K ring
+  // 06 · FORECAST: Actual vs. 21-day projected demand & stock depletion forecast chart with TODAY horizon & shortage gap
   return `
   <svg viewBox="0 0 668 655" class="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <radialGradient id="bg-${p}" cx="74%" cy="24%" r="86%">
-        <stop offset="0%" stop-color="#4ba8ff" stop-opacity="0.9"/>
-        <stop offset="40%" stop-color="#183f73" stop-opacity="0.96"/>
+        <stop offset="0%" stop-color="#4ba8ff" stop-opacity="0.88"/>
+        <stop offset="42%" stop-color="#183f73" stop-opacity="0.96"/>
         <stop offset="100%" stop-color="#0b1628"/>
       </radialGradient>
-      <linearGradient id="dem-${p}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#8cc8ff" stop-opacity="0.38"/>
-        <stop offset="100%" stop-color="#0095ff" stop-opacity="0"/>
+      <linearGradient id="forecast-zone-${p}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#3e97ff" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#3e97ff" stop-opacity="0.05"/>
       </linearGradient>
-      <linearGradient id="curve-${p}" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#bfdfff" stop-opacity="0.5"/>
-        <stop offset="55%" stop-color="#ffffff"/>
-        <stop offset="100%" stop-color="#7bc4ff"/>
+      <linearGradient id="gap-fill-${p}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.06"/>
       </linearGradient>
       <filter id="glow-${p}" filterUnits="userSpaceOnUse" x="-160" y="-160" width="988" height="975">
-        <feGaussianBlur stdDeviation="5" result="b"/>
+        <feGaussianBlur stdDeviation="4.5" result="b"/>
         <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
     </defs>
 
     <rect width="668" height="655" fill="url(#bg-${p})"/>
 
-    <!-- Grid lines -->
-    <g stroke="#bfdfff" stroke-opacity="0.12" stroke-width="1">
-      <line x1="60" y1="184" x2="608" y2="184"/>
-      <line x1="60" y1="284" x2="608" y2="284" stroke-dasharray="4 7" stroke-opacity="0.28"/>
-      <line x1="60" y1="384" x2="608" y2="384"/>
-      <line x1="60" y1="484" x2="608" y2="484"/>
+    <!-- Header & Legend -->
+    <text x="58" y="114" fill="#bfdfff" fill-opacity="0.88" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">21-DAY DEMAND &amp; STOCK FORECAST</text>
+    <g transform="translate(58 136)" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.2">
+      <line x1="0" y1="5" x2="18" y2="5" stroke="#ffffff" stroke-width="2.4"/>
+      <text x="24" y="8" fill="#ffffff" fill-opacity="0.86">ACTUAL</text>
+      <line x1="94" y1="5" x2="112" y2="5" stroke="#7cc4ff" stroke-width="2.4" stroke-dasharray="4 3"/>
+      <text x="118" y="8" fill="#bfdfff">PROJECTED DEMAND</text>
+      <line x1="262" y1="5" x2="280" y2="5" stroke="#bfdfff" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="3 4"/>
+      <text x="286" y="8" fill="#bfdfff" fill-opacity="0.78">STOCK ON HAND</text>
     </g>
 
-    <text x="60" y="138" fill="#bfdfff" fill-opacity="0.82" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">UPCOMING DEMAND VS. AVAILABLE STOCK</text>
+    <!-- Forecast window shading (right of TODAY at x=296) -->
+    <rect x="296" y="168" width="314" height="292" rx="10" fill="url(#forecast-zone-${p})" stroke="#bfdfff" stroke-opacity="0.12"/>
+    <text x="598" y="188" text-anchor="end" fill="#8cc8ff" fill-opacity="0.78" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.6">FORECAST HORIZON</text>
 
-    <!-- Available Stock curve (muted dashed) -->
-    <path d="M 60 398 C 154 390, 220 384, 304 374 C 384 364, 468 386, 608 408" fill="none" stroke="#bfdfff" stroke-opacity="0.52" stroke-width="2" stroke-dasharray="6 6"/>
-
-    <!-- Upcoming Demand curve + glow area -->
-    <path d="M 60 412 C 148 394, 214 352, 294 316 C 378 278, 456 244, 608 212 L 608 484 L 60 484 Z" fill="url(#dem-${p})"/>
-    <path d="M 60 412 C 148 394, 214 352, 294 316 C 378 278, 456 244, 608 212" fill="none" stroke="url(#curve-${p})" stroke-width="3.2" stroke-linecap="round" filter="url(#glow-${p})"/>
-
-    <!-- Pulsing Shortage Node -->
-    <g transform="translate(294 316)">
-      <circle r="46" fill="#3e97ff" fill-opacity="0.16" stroke="#bfdfff" stroke-opacity="0.34"/>
-      <circle r="22" fill="#0f1b2d" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.6" class="hiw-ring-pulse"/>
-      <circle r="6" fill="#ffffff" filter="url(#glow-${p})"/>
-      <g transform="translate(-84 -86)">
-        <rect width="168" height="34" rx="17" fill="#0f1b2d" fill-opacity="0.68" stroke="#8cc8ff" stroke-opacity="0.5"/>
-        <text x="84" y="21" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">3 SHORTAGES</text>
-      </g>
+    <!-- Horizontal grid lines + Y-axis labels -->
+    <g stroke="#bfdfff" stroke-opacity="0.13" stroke-width="1">
+      <line x1="92" y1="204" x2="610" y2="204"/>
+      <line x1="92" y1="268" x2="610" y2="268"/>
+      <line x1="92" y1="332" x2="610" y2="332"/>
+      <line x1="92" y1="396" x2="610" y2="396"/>
+      <line x1="92" y1="460" x2="610" y2="460" stroke-opacity="0.28"/>
+    </g>
+    <g fill="#bfdfff" fill-opacity="0.58" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="end">
+      <text x="82" y="207">600</text>
+      <text x="82" y="271">400</text>
+      <text x="82" y="335">200</text>
+      <text x="82" y="399">100</text>
+      <text x="82" y="463">0 KG</text>
     </g>
 
-    <!-- Connector arrow from shortage node to smart PO ring -->
-    <path d="M 332 308 C 386 296, 404 300, 426 306" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.6" stroke-dasharray="4 5"/>
+    <!-- Vertical TODAY divider -->
+    <line x1="296" y1="168" x2="296" y2="460" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 5"/>
 
-    <!-- 2 SMART POS · $9.5K Ring -->
-    <g transform="translate(508 326)">
-      <circle r="84" fill="#0f1b2d" fill-opacity="0.48" stroke="#bfdfff" stroke-opacity="0.24" stroke-width="1.4"/>
-      <circle r="66" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="6"/>
-      <circle r="66" fill="none" stroke="#8cc8ff" stroke-width="6" stroke-linecap="round"
-        stroke-dasharray="336 420" transform="rotate(-90)" filter="url(#glow-${p})" class="hiw-ring-pulse"/>
-      <text y="-2" text-anchor="middle" fill="#ffffff" font-family="Newsreader, Georgia, serif" font-size="34" font-weight="300">$9.5K</text>
-      <text y="20" text-anchor="middle" fill="#bfdfff" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.8">2 SMART POS</text>
+    <!-- Shortage Gap Area between Projected Demand (top) and Projected Stock (bottom) -->
+    <path d="M 296 306 C 378 278, 466 236, 608 198 L 608 424 C 470 388, 378 342, 296 306 Z" fill="url(#gap-fill-${p})"/>
+
+    <!-- Historical Actual Line (solid) -->
+    <path d="M 94 344 C 148 332, 212 318, 296 306" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" filter="url(#glow-${p})"/>
+    <circle cx="94" cy="344" r="3.5" fill="#ffffff"/>
+    <circle cx="195" cy="322" r="3.5" fill="#ffffff"/>
+    <circle cx="296" cy="306" r="6" fill="#0f1b2d" stroke="#ffffff" stroke-width="2" filter="url(#glow-${p})"/>
+
+    <!-- Projected Demand Curve (glowing dashed ascending) -->
+    <path d="M 296 306 C 378 278, 466 236, 608 198" fill="none" stroke="#8cc8ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6" filter="url(#glow-${p})"/>
+    <circle cx="446" cy="249" r="5" fill="#ffffff" filter="url(#glow-${p})"/>
+    <circle cx="608" cy="198" r="4.5" fill="#8cc8ff"/>
+
+    <!-- Projected Stock Depletion Curve (dashed descending) -->
+    <path d="M 296 306 C 378 342, 470 388, 608 424" fill="none" stroke="#bfdfff" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 6"/>
+    <circle cx="446" cy="365" r="4.5" fill="#fcd34d" filter="url(#glow-${p})"/>
+
+    <!-- Shortage Delta Bracket at +7D (x=446) -->
+    <line x1="446" y1="256" x2="446" y2="358" stroke="#fcd34d" stroke-opacity="0.85" stroke-width="1.6" stroke-dasharray="3 4"/>
+    <g transform="translate(362 290)">
+      <rect width="168" height="32" rx="16" fill="#0f1b2d" fill-opacity="0.78" stroke="#fcd34d" stroke-opacity="0.68"/>
+      <circle cx="18" cy="16" r="3.5" fill="#fcd34d" class="hiw-ring-pulse"/>
+      <text x="92" y="20" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">3 SHORTAGES · +7D</text>
+    </g>
+
+    <!-- X-Axis Timeline Labels -->
+    <g fill="#bfdfff" fill-opacity="0.68" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+      <text x="108" y="484">W-2</text>
+      <text x="198" y="484">W-1</text>
+      <text x="296" y="484" fill="#ffffff" font-weight="600">TODAY</text>
+      <text x="446" y="484">+7D</text>
+      <text x="530" y="484">+14D</text>
+      <text x="598" y="484">+21D</text>
+    </g>
+
+    <!-- Compact Smart PO Summary Card (bottom-right, zero chart overlap) -->
+    <g transform="translate(370 518)">
+      <rect width="240" height="58" rx="16" fill="#0f1b2d" fill-opacity="0.66" stroke="#8cc8ff" stroke-opacity="0.42"/>
+      <text x="18" y="24" fill="#bfdfff" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.4">SUGGESTED REPLENISHMENT</text>
+      <text x="18" y="45" fill="#ffffff" font-family="Newsreader, Georgia, serif" font-size="20" font-weight="400">2 Smart POs · $9.5K</text>
     </g>
   </svg>`;
 }

@@ -7,6 +7,7 @@
 export const MEDIA = {
   heroVideo: null,
   heroPoster: './media/hero-poster.jpg',
+  heroPosterActive: './media/hero-poster-active.jpg',
   halalAuthorityImg: './media/authority-halal.jpg',
   cardColdChain: './media/card-coldchain.jpg',
   cardProcessing: './media/card-processing.jpg',
@@ -21,6 +22,7 @@ export const MEDIA = {
     warehouseLayout: './assets/screenshots/warehouses-layout.png',
     warehouseFinder: './assets/screenshots/warehouse-finder.png',
     traceabilityTree: './assets/screenshots/traceability-tree.png',
+    traceabilityList: './assets/screenshots/traceability-tree-list.png',
     traceabilityNodes: './assets/screenshots/traceability-tree-nodes.png',
     recalls: './assets/screenshots/customer-recalls.png',
     inventory: './assets/screenshots/inventory-stock.png',
