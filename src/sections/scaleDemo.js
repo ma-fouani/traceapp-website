@@ -81,7 +81,7 @@ export function renderScaleDemo() {
   return `
   <section
     id="scale-demo"
-    data-chapter="5"
+    data-chapter="6"
     data-chapter-title="Live Scale Simulator"
     class="relative overflow-hidden bg-[#201f1a] py-24 text-white lg:py-32"
   >

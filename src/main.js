@@ -18,6 +18,7 @@ import {
   Languages,
   Maximize2,
   Menu,
+  MoveHorizontal,
   PenLine,
   Play,
   Printer,
@@ -34,6 +35,7 @@ import { renderHero, initHero } from './sections/hero.js';
 import { renderDifference, initDifference } from './sections/difference.js';
 import { renderHowItWorks, initHowItWorks } from './sections/howItWorks.js';
 import { renderProductTour, initProductTour } from './sections/productTour.js';
+import { renderBeforeAfter, initBeforeAfter } from './sections/beforeAfter.js';
 import { renderScaleDemo, initScaleDemo } from './sections/scaleDemo.js';
 import { renderHalalAuthority, initHalalAuthority } from './sections/halalAuthority.js';
 import { renderFooter, initFooter } from './sections/footer.js';
@@ -50,6 +52,7 @@ if (app) {
     renderDifference(),
     renderHowItWorks(),
     renderProductTour(),
+    renderBeforeAfter(),
     renderScaleDemo(),
     renderHalalAuthority(),
     renderFooter(),
@@ -78,6 +81,7 @@ initHero(gsap, ScrollTrigger);
 initDifference(gsap, ScrollTrigger);
 initHowItWorks(gsap, ScrollTrigger);
 initProductTour(gsap, ScrollTrigger);
+initBeforeAfter(gsap, ScrollTrigger);
 initScaleDemo(gsap, ScrollTrigger);
 initHalalAuthority(gsap, ScrollTrigger);
 initFooter(gsap, ScrollTrigger);
@@ -98,6 +102,7 @@ createIcons({
     Languages,
     Maximize2,
     Menu,
+    MoveHorizontal,
     PenLine,
     Play,
     Printer,

@@ -4,7 +4,7 @@ export function renderFooter() {
   return `
   <section
     id="contact"
-    data-chapter="7"
+    data-chapter="8"
     data-chapter-title="Walkthrough & Footer"
     class="noise-overlay noise-strong relative overflow-hidden pt-20 pb-8 text-white lg:pt-28 lg:pb-10"
     style="background: radial-gradient(120% 90% at 18% 15%, #c7d2ac 0%, #7a7970 38%, #413f32 72%, #201f1a 100%);"
@@ -92,8 +92,8 @@ export function renderFooter() {
               <div class="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#7a7970]">Capabilities</div>
               <ul class="mt-3.5 space-y-2.5 text-[14px] font-medium">
                 <li><a href="#scale-demo" data-nav-jump="#scale-demo" class="hover:text-[#201f1a]">Live Scale Simulator</a></li>
-                <li><a href="#smart-floor" data-nav-jump="#smart-floor" class="hover:text-[#201f1a]">Disassembly &amp; Yield</a></li>
-                <li><a href="#smart-floor" data-nav-jump="#smart-floor" class="hover:text-[#201f1a]">2D Cold-Room FEFO</a></li>
+                <li><a href="#before-after" data-nav-jump="#before-after" class="hover:text-[#201f1a]">Legacy vs. TraceApp</a></li>
+                <li><a href="#smart-floor" data-nav-jump="#smart-floor" class="hover:text-[#201f1a]">3D Warehouse Twin</a></li>
                 <li><a href="#smart-floor" data-nav-jump="#smart-floor" class="hover:text-[#201f1a]">1-Click Mock Recall</a></li>
               </ul>
             </div>

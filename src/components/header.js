@@ -20,8 +20,8 @@ const PLATFORM_CARDS = [
     target: '#scale-demo',
   },
   {
-    title: '2D Cold Storage',
-    tag: 'FEFO · COLD-01',
+    title: '3D Warehouse Twin',
+    tag: '3D RACKS · FEFO',
     thumb: MEDIA.screenshots.warehouseLayout,
     target: '#smart-floor',
   },
@@ -118,6 +118,9 @@ export function renderHeader() {
           <a href="#smart-floor" data-nav-jump="#smart-floor" class="rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#413f32] transition-colors hover:bg-white/60 hover:text-[#201f1a]">
             Smart Floor
           </a>
+          <a href="#before-after" data-nav-jump="#before-after" class="rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#413f32] transition-colors hover:bg-white/60 hover:text-[#201f1a]">
+            Before / After
+          </a>
           <a href="#scale-demo" data-nav-jump="#scale-demo" class="rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#413f32] transition-colors hover:bg-white/60 hover:text-[#201f1a]">
             Scale Lab
           </a>
@@ -165,9 +168,10 @@ export function renderHeader() {
         <a href="#difference" data-nav-jump="#difference" class="rounded-xl px-3 py-2 text-white hover:bg-white/10">02 · The TraceApp Difference</a>
         <a href="#how-it-works" data-nav-jump="#how-it-works" class="rounded-xl px-3 py-2 text-white hover:bg-white/10">03 · 5-Step Plant Workflow</a>
         <a href="#smart-floor" data-nav-jump="#smart-floor" class="rounded-xl px-3 py-2 text-white hover:bg-white/10">04 · Smart Factory Screens</a>
-        <a href="#scale-demo" data-nav-jump="#scale-demo" class="rounded-xl px-3 py-2 text-white hover:bg-white/10">05 · Live Scale-to-GS1 Lab</a>
-        <a href="#halal-ready" data-nav-jump="#halal-ready" class="rounded-xl px-3 py-2 text-white hover:bg-white/10">06 · Halal Standard &amp; Suite</a>
-        <a href="#contact" data-nav-jump="#contact" class="rounded-xl px-3 py-2 text-white hover:bg-white/10">07 · Book Plant Walkthrough</a>
+        <a href="#before-after" data-nav-jump="#before-after" class="rounded-xl px-3 py-2 text-white hover:bg-white/10">05 · Legacy vs. TraceApp</a>
+        <a href="#scale-demo" data-nav-jump="#scale-demo" class="rounded-xl px-3 py-2 text-white hover:bg-white/10">06 · Live Scale-to-GS1 Lab</a>
+        <a href="#halal-ready" data-nav-jump="#halal-ready" class="rounded-xl px-3 py-2 text-white hover:bg-white/10">07 · Halal Standard &amp; Suite</a>
+        <a href="#contact" data-nav-jump="#contact" class="rounded-xl px-3 py-2 text-white hover:bg-white/10">08 · Book Plant Walkthrough</a>
       </div>
     </div>
 

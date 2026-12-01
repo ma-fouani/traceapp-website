@@ -105,12 +105,19 @@ function renderExtrasCard() {
           </span>
         </a>
       </div>
+
+      <div class="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#413f32]/10 pt-5 text-left">
+        <span class="mono-pill mono-pill--sage">Built for What Comes Next · Roadmap Ready</span>
+        <p class="text-[13px] text-[#6d6c64]">
+          Clean, structured TraceApp data unlocks next-generation capabilities when you’re ready — automated supplier invoice OCR and a private, offline executive AI assistant answering live margin questions without sending factory data to the cloud.
+        </p>
+      </div>
     </article>`;
 }
 
 export function renderHalalAuthority() {
   return `
-  <section id="halal-ready" data-chapter="6" data-chapter-title="Halal Standard" class="relative overflow-hidden bg-[#f5f5f5] pb-24 text-[#413f32] lg:pb-36">
+  <section id="halal-ready" data-chapter="7" data-chapter-title="Halal Standard" class="relative overflow-hidden bg-[#f5f5f5] pb-24 text-[#413f32] lg:pb-36">
     ${renderConnector()}
 
     <div class="mx-auto flex w-[min(calc(100%-2.5rem),72rem)] flex-col items-center text-center">

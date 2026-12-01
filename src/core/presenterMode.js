@@ -3,76 +3,87 @@ const CHAPTERS = [
     num: 1,
     id: 'overview',
     title: 'Hero & Halal Manifesto',
-    cueHeadline: 'Open with the Halal Trust Imperative',
+    cueHeadline: 'Beat 1 (2 min) · Open with Relief, Speed & Halal Trust',
     cues: [
-      'Spreadsheets work until a customer asks which abattoir PO went into Box #48.',
-      'Point out the 50/50 split: every kilogram, every degree Celsius, and every Halal cert lives in one timeline.',
-      'Scroll gently once to let the dark frosted glass expand and reveal the thesis word by word.',
+      'Frame their current system respectfully as something a growing Halal operation has simply outgrown.',
+      'Speak to all 3 lenses: Floor Operator (zero confusion), QA/Warehouse (FEFO & Halal proof), Executive (live lot margin).',
+      'Scroll gently once so the dark grainy frost expands and reveals the Halal chain-of-custody thesis word by word.',
     ],
   },
   {
     num: 2,
     id: 'difference',
     title: 'The TraceApp Difference',
-    cueHeadline: 'Four Smart Things Generic ERPs Miss',
+    cueHeadline: 'Beat 2 (2 min) · Scroll Slide-by-Slide Through 4 Core Safeguards',
     cues: [
-      'PO Number = Lot Number: zero manual cross-referencing between receiving and cutting.',
-      'Kill Date vs. Production Date expiry basis matches real fresh vs. cooked meat biology.',
-      'Receiving blocks trucks above 4.0°C fresh / -18.0°C frozen automatically.',
+      'PO Number = Lot Number & Kill Date expiry basis — matches real meat biology instead of generic ERP workarounds.',
+      'Receiving blocks warm deliveries (> 4.0°C fresh / -18.0°C frozen) automatically at the dock.',
+      'Zero keyboard re-typing on the floor: scale listeners + ZPL thermal printing cut transcription errors to zero.',
     ],
   },
   {
     num: 3,
     id: 'how-it-works',
     title: '5-Step Plant Workflow',
-    cueHeadline: 'Walk Through a Real Shift End-to-End',
+    cueHeadline: 'Beat 3 (3 min) · Walk a Real Shift End-to-End',
     cues: [
-      'Step 01–02: Scan GS1-128 on arrival, break carcasses with live disassembly yield vs. standard BOM.',
-      'Step 03–04: Zero-click scale printing + 2D cold-room map with FEFO picking.',
-      'Step 05: Any auditor or supermarket recall answered in 0.8 seconds.',
+      'Operator lens: 4-Stage Progressive Wizard with rolling 2-step tracking stops tired night-shift workers from logging into the wrong lot.',
+      'QA lens: Recipe Versioning lets them refine spice mixes without corrupting historical Halal batch audits.',
+      'Climax preview: Step 04 introduces the Three.js 3D Warehouse Digital Twin & FEFO quarantine locking.',
     ],
   },
   {
     num: 4,
     id: 'smart-floor',
     title: 'Inside the Live UI',
-    cueHeadline: 'Show Real Factory Screens, Not Mockups',
+    cueHeadline: 'Beat 4 (2 min) · Click Real Screens & Spotlight the 3D Warehouse Twin',
     cues: [
-      'Click 2D Warehouse Map or Disassembly Plans to zoom full screen during Q&A.',
-      'Highlight Dark Mode support built directly for dimly lit chillers and kill floors.',
-      'Show Digital iForms replacing clipboards with conditional checks and e-signatures.',
+      'Click "3D Warehouse Digital Twin" or "1-Click Traceability Tree" to zoom fullscreen during Q&A.',
+      'Point out the Cost & Profit Breakdown (+32.4% margin) and live yield KPIs — true batch margins while the shift is still running.',
+      'Highlight Light & Dark floor modes and paperless Digital iForms with e-signatures.',
     ],
   },
   {
     num: 5,
-    id: 'scale-demo',
-    title: 'Live Scale-to-GS1 Lab',
-    cueHeadline: 'Interactive Proof: Click Weigh & Press SEND Live',
+    id: 'before-after',
+    title: 'Legacy vs. TraceApp',
+    cueHeadline: 'Beat 5 (2 min) · The Silent Visual Contrast — Drag & Pause 5 Seconds',
     cues: [
-      'Switch between Chicken Breast, AAA Ribeye, and Shawarma Cone to match the client’s line.',
-      'Click "Weigh & Press SEND" live so the client watches tare deduction + GS1-128 generation.',
-      'Explain TraceApp.ScalesListener runs 24/7 as a Windows Service — IIS recycling never drops a COM port.',
+      'Point to the Stopwatch Contrast cards first (25+ clicks → 4-stage wizard; hours in PDFs → 0.8s live tree).',
+      'Drag the curtain slowly from Legacy Desktop to TraceApp — PAUSE 5 FULL SECONDS in silence and let the clarity land.',
+      'Switch tabs to "Scale & Printers" (18 cryptic checkboxes) and "Traceability & Profit" (flat monochrome PDF vs live profit tree).',
     ],
   },
   {
     num: 6,
-    id: 'halal-ready',
-    title: 'Halal Standard & Suite',
-    cueHeadline: 'HMA, ISNA & HQC Compliance + ROI Extras',
+    id: 'scale-demo',
+    title: 'Live Scale-to-GS1 Lab',
+    cueHeadline: 'Beat 6 (2 min) · Click Weigh & Press SEND + Hand Over Physical Label',
     cues: [
-      'Built exclusively for Halal beef, lamb, and poultry operations with dedicated HMA, ISNA & HQC cert tracking.',
-      'Call out Purchasing Profiles (1-click weekly meat POs) and Bilingual EN/FR support.',
-      'Show how Giveaway & Yield tracking pays back the software on trim savings alone.',
+      'Pick the product closest to their main line (Chicken Breast, AAA Ribeye, or Shawarma Cone) and click "Weigh & Press SEND" live.',
+      'PHYSICAL PROOF MOVE: If presenting in person, hand a real TraceApp-printed GS1-128 thermal label across the table right now.',
+      'Explain TraceApp.ScalesListener runs 24/7 as a .NET Windows Service so IIS recycling never drops a COM/TCP scale.',
     ],
   },
   {
     num: 7,
+    id: 'halal-ready',
+    title: 'Halal Standard & Roadmap',
+    cueHeadline: 'Beat 7 (1 min) · HMA / ISNA / HQC Peace of Mind + Road Ahead',
+    cues: [
+      'Built exclusively for Halal beef, lamb, and poultry operations with dedicated HMA, ISNA & HQC cert tracking.',
+      'Call out Purchasing Profiles (1-click weekly meat POs) and Bilingual EN/FR support for Quebec/North America.',
+      'Close with the roadmap note: structured TraceApp data unlocks invoice OCR & private offline executive AI whenever they are ready.',
+    ],
+  },
+  {
+    num: 8,
     id: 'contact',
     title: 'Plant Walkthrough CTA',
-    cueHeadline: 'Close with Low-Friction Deployment',
+    cueHeadline: 'Beat 8 (1 min) · Low-Friction Deployment Around Existing Hardware',
     cues: [
-      'Deploy around existing Zebra/TSC printers and RS-232/TCP floor scales.',
-      'Click "Book a Live Plant Walkthrough" or press Esc to return to public browse mode.',
+      'Deploys around existing Zebra/TSC printers and RS-232/TCP floor scales without disrupting daily shifts.',
+      'Click "Book a Live Plant Walkthrough" or press Esc to return to normal web browse mode.',
     ],
   },
 ];
@@ -323,7 +334,7 @@ export function initPresenterMode(lenis, gsap) {
     } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
       e.preventDefault();
       jumpToChapter(currentChapter - 1);
-    } else if (e.key >= '1' && e.key <= '7') {
+    } else if (e.key >= '1' && e.key <= String(CHAPTERS.length)) {
       e.preventDefault();
       jumpToChapter(Number(e.key));
     } else if (e.key === 'n' || e.key === 'N') {

@@ -26,8 +26,8 @@ const STEPS = [
     telemetry: 'STEP 02 · YIELD 92.4% · LOT 22034.01',
     title: 'Carcass to primal to retail cut, without losing the thread.',
     copy:
-      'Disassembly plans break each beef, lamb or poultry lot into its expected cuts. Operators record actual output, and TraceApp compares it to standard yield in real time so giveaway shows up on the floor instead of on next month\u2019s P&L.',
-    savers: ['Supervisor CCP Lock & Yield Protection'],
+      'A guided 4-stage production wizard with rolling 2-step floor tracking breaks each beef, lamb or poultry lot into its expected cuts. Recipe Versioning protects past audits, while dynamic labor costing and yield variance surface live on the floor instead of on next month\u2019s P&L.',
+    savers: ['4-Stage Progressive Wizard', 'Recipe Versioning & Live Labor Cost'],
   },
   {
     id: '03',
@@ -42,14 +42,14 @@ const STEPS = [
   },
   {
     id: '04',
-    badge: '2D COLD-STORAGE FEFO',
+    badge: '3D WAREHOUSE DIGITAL TWIN',
     shot: 'warehouseLayout',
-    alt: 'TraceApp interactive 2D warehouse and cold-room layout',
-    telemetry: 'STEP 04 · BIN C-04 · −18.0°C HOLD',
-    title: 'See every pallet in every cold room, on a live map.',
+    alt: 'TraceApp Three.js 3D warehouse digital twin and cold-room layout',
+    telemetry: 'STEP 04 · 3D RACK C-04 · −18.0°C HOLD',
+    title: 'Inspect every rack and pallet in a live 3D warehouse twin.',
     copy:
-      'A 2D map shows each freezer and chiller bin with its lots, ages and temperatures. Pickers are directed first-expiry-first-out, and a quarantined lot is locked in place so it cannot be picked or shipped by mistake.',
-    savers: ['Strict FEFO Dispatch & Quarantine Bins'],
+      'Our Three.js 3D Warehouse Builder & Product Finder gives instant spatial awareness of every cooler and freezer from any desk. Pickers follow strict FEFO guidance, and quarantined lots lock in place so they can never ship by mistake.',
+    savers: ['3D Warehouse Digital Twin', 'Strict FEFO Dispatch & Quarantine Bins'],
   },
   {
     id: '05',
